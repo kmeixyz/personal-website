@@ -1,0 +1,51 @@
+/* ============================================================
+   Figtree, for every device that isn't Apple.
+   ============================================================
+
+   Apple devices keep SF Pro with the weights and tracking set
+   everywhere else in these files. Off Apple, layout.js sets
+   `data-font="figtree"` on <html> before first paint and the
+   rules below take over, matching phishing-detector,
+   mobile-console and waiting-at-lurie: regular-weight, closely
+   spaced titles, and a little more weight and air as type gets
+   smaller. The `calc(... + 1px)` tracking on Apple headings is an
+   SF Pro correction, so it is replaced here rather than kept.
+
+   Unlayered on purpose. Every type rule elsewhere sits in a
+   Tailwind layer, and an unlayered rule beats all of them, utility
+   classes in the markup included, without an !important. */
+
+:root[data-font="figtree"] {
+  --font-serif: var(--font-figtree), sans-serif;
+  --font-sans: var(--font-figtree), sans-serif;
+  --font-mono: var(--font-figtree), sans-serif;
+}
+
+/* Body copy. `.lp` sets its own tracking on the landing page, so it
+   is named here as well as body. */
+:root[data-font="figtree"] :is(body, .lp) {
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* Titles: regular weight, closely spaced. Eyebrows are excluded:
+   they are uppercase labels on a heading element, and keep their
+   positive tracking. */
+:root[data-font="figtree"] :is(h1, h2):not(.eyebrow, .lp-eyebrow) {
+  font-weight: 400;
+  letter-spacing: -0.04em;
+}
+
+/* Smaller titles, and the display lines that aren't headings in the
+   markup, keep a little more weight and space. */
+:root[data-font="figtree"] :is(h3, h4):not(.eyebrow, .lp-eyebrow),
+:root[data-font="figtree"] :is(.topbar-name, .home-fact dd, .home-service p, .home-employer-back strong) {
+  font-weight: 450;
+  letter-spacing: -0.025em;
+}
+
+/* Buttons and controls. */
+:root[data-font="figtree"] :is(.lp-btn, .lp-link, .home-text-link, .home-capsule-link, .dock-item) {
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
